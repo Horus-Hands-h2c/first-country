@@ -331,7 +331,8 @@ html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
   function spinTo(index, done){
     if(spinning || !entries.length) return;
     spinning = true;
-    var n = entries.length, slice = Math.PI*2/n;
+    var n = entries.length;
+    var slice = Math.PI*2/n;
     var base = -Math.PI/2 - (index*slice + slice/2);
     var k = Math.ceil((rotation - base)/(Math.PI*2));
     var turns = 3 + Math.floor(Math.random()*3);
@@ -339,14 +340,21 @@ html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
     var from = rotation;
     var dur = 3600;
     var t0 = null;
+
     function frame(ts){
       if(t0 === null) t0 = ts;
       var p = Math.min(1, (ts - t0)/dur);
       var e = 1 - Math.pow(1-p, 5);
       rotation = from + (target - from)*e;
       draw(rotation);
-      if(p < 1){ requestAnimationFrame(frame); }
-      else { rotation = target; draw(rotation); spinning = false; if(done) done(); }
+      if(p < 1){
+        requestAnimationFrame(frame);
+      } else {
+        rotation = target;
+        draw(rotation);
+        spinning = false;
+        if(done) done();
+      }
     }
     requestAnimationFrame(frame);
   }
