@@ -1,0 +1,455 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Horus Hands | Which country first?</title>
+<meta name="description" content="Name the country you want Horus Hands to cover first. It goes on the wheel.">
+<meta name="theme-color" content="#1B2117">
+<meta property="og:title" content="Which country should Horus Hands cover first?">
+<meta property="og:description" content="Write the country. It goes on the wheel, and the wheel decides.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B2117'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%23D4AF37' text-anchor='middle'%3EH2C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1B2117; --olive:#232B1C; --olive-2:#2A3423; --olive-3:#2E3A26;
+  --gold:#D4AF37; --gold-2:#B8933A; --cream:#EFE6D2; --dim:rgba(239,230,210,.68);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  min-height:100svh;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(212,175,55,.10), transparent 62%),
+    radial-gradient(90% 60% at 50% 112%, rgba(46,58,38,.85), transparent 70%),
+    var(--bg);
+  color:var(--cream);
+  font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+  font-size:18px; line-height:1.55;
+  display:flex; flex-direction:column; align-items:center;
+  padding:22px 20px 26px;
+  -webkit-text-size-adjust:100%;
+}
+html[dir=rtl] body{font-family:'Amiri','EB Garamond',serif}
+.frame{position:fixed;inset:10px;border:1px solid rgba(212,175,55,.20);pointer-events:none;border-radius:2px}
+header{width:100%;max-width:560px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.brand{line-height:1}
+.brand .name{display:block;font-size:12.5px;letter-spacing:.30em;color:var(--gold);text-transform:uppercase}
+.brand .sub{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.20em;color:var(--dim);text-transform:uppercase}
+html[dir=rtl] .brand .name{letter-spacing:.06em;font-size:16px;text-transform:none}
+html[dir=rtl] .brand .sub{letter-spacing:0;font-size:11px;text-transform:none}
+.lang{
+  background:transparent;border:1px solid rgba(212,175,55,.35);color:var(--cream);
+  font-family:inherit;font-size:13px;letter-spacing:.04em;padding:6px 12px;border-radius:2px;cursor:pointer;
+  min-height:34px;
+}
+.lang:hover{border-color:var(--gold);color:#fff}
+main{width:100%;max-width:560px;flex:1;display:flex;flex-direction:column;justify-content:center;padding:26px 0 18px}
+.eyebrow{margin:0 0 14px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+html[dir=rtl] .eyebrow{letter-spacing:0;font-size:13px;text-transform:none}
+h1{
+  margin:0 0 16px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;
+  font-size:clamp(31px,8.6vw,46px);line-height:1.1;letter-spacing:.002em;color:#F6EFDF;
+}
+html[dir=rtl] h1{font-family:'Amiri',serif;line-height:1.32;font-size:clamp(27px,7.6vw,40px)}
+.lede{margin:0 0 26px;color:var(--dim);font-size:17.5px;max-width:30em}
+form{display:flex;flex-direction:column;gap:12px}
+input[type=text]#country{
+  width:100%;background:rgba(0,0,0,.16);border:1px solid rgba(212,175,55,.34);border-radius:2px;
+  color:var(--cream);font-family:inherit;font-size:18px;padding:15px 16px;min-height:54px;
+  -webkit-appearance:none;appearance:none;
+}
+input#country::placeholder{color:rgba(239,230,210,.42)}
+input#country:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.55)}
+.honey{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button.primary,#submitBtn{
+  width:100%;border:none;border-radius:2px;cursor:pointer;min-height:54px;
+  background:linear-gradient(180deg,#D9B44A,#BC9633);color:#1E2412;
+  font-family:inherit;font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;
+  padding:15px 18px;
+}
+#submitBtn:hover{filter:brightness(1.06)}
+#submitBtn:active{transform:translateY(1px)}
+html[dir=rtl] #submitBtn{letter-spacing:0;font-size:15px;text-transform:none}
+.fine{margin:16px 0 0;font-size:13.5px;color:rgba(239,230,210,.5)}
+#stage{width:100%;text-align:center}
+.wheel-wrap{position:relative;width:min(80vw,344px);margin:6px auto 20px}
+.wheel-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.pointer{
+  position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:9px solid transparent;border-right:9px solid transparent;border-top:17px solid var(--gold);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));z-index:2;
+}
+.card{
+  border:1px solid rgba(212,175,55,.30);background:rgba(46,58,38,.34);border-radius:3px;
+  padding:20px 18px;text-align:center;animation:rise .5s ease both;
+}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.card .thanks{margin:0 0 10px;font-family:'Cormorant Garamond',Georgia,serif;font-size:23px;line-height:1.25;color:#F6EFDF}
+html[dir=rtl] .card .thanks{font-family:'Amiri',serif;font-size:21px;line-height:1.5}
+.card .comment{margin:0 0 16px;font-size:16px;color:var(--dim)}
+.card .country{color:var(--gold);font-weight:600}
+.actions{display:flex;flex-direction:column;gap:9px}
+.actions button{
+  width:100%;min-height:46px;border-radius:2px;cursor:pointer;font-family:inherit;
+  font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;padding:12px 14px;
+  background:transparent;border:1px solid rgba(212,175,55,.42);color:var(--cream);
+}
+html[dir=rtl] .actions button{letter-spacing:0;font-size:14px;text-transform:none}
+.actions button:hover{border-color:var(--gold);color:#fff}
+.actions button.ghost{border-color:rgba(239,230,210,.18);color:rgba(239,230,210,.66)}
+.saved-note{margin:14px 0 0;font-size:13px;color:rgba(239,230,210,.45)}
+footer{width:100%;max-width:560px;text-align:center;padding-top:18px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,230,210,.34)}
+html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
+@media (prefers-reduced-motion: reduce){.card{animation:none}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<header>
+  <div class="brand"><span class="name" id="brandName">Horus Hands</span><span class="sub" id="brandSub">A Project of H2C</span></div>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+</header>
+<main>
+  <section id="ask">
+    <p class="eyebrow" id="eyebrow">The first country</p>
+    <h1 id="q">Which country should Horus Hands cover first?</h1>
+    <p class="lede" id="lede">Write the country. It goes on the wheel, and the wheel decides.</p>
+    <form id="form" novalidate>
+      <label for="country" class="sr-only">Country</label>
+      <input id="country" name="country" type="text" enterkeyhint="done" maxlength="48" autocomplete="off" autocapitalize="words" placeholder="Country">
+      <input class="honey" id="honey" name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button id="submitBtn" type="submit">Put it on the wheel</button>
+    </form>
+    <p class="fine" id="fine">No account needed. One country per visitor.</p>
+  </section>
+  <section id="stage" hidden>
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" width="720" height="720" role="img" aria-label="Wheel"></canvas>
+    </div>
+    <div class="card" id="card" hidden aria-live="polite">
+      <p class="thanks" id="thanks"></p>
+      <p class="comment" id="comment"></p>
+      <div class="actions">
+        <button id="copyBtn" type="button">Copy the country name</button>
+        <button id="againBtn" type="button" class="ghost">Add another country</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><span id="foot">Horus Hands · A Project of H2C</span></footer>
+<form id="relay" action="https://formsubmit.co/horushands2025@gmail.com" method="POST" target="relayFrame" style="display:none" aria-hidden="true">
+  <input type="hidden" name="country" id="relayCountry">
+  <input type="hidden" name="language" id="relayLang">
+  <input type="hidden" name="submitted_at" id="relayTime">
+  <input type="hidden" name="_subject" value="Horus Hands | first country entry">
+  <input type="hidden" name="_template" value="table">
+  <input type="hidden" name="_captcha" value="false">
+  <input type="text" name="_honey" id="relayHoney" value="" tabindex="-1" autocomplete="off">
+</form>
+<iframe name="relayFrame" title="relay" style="display:none" aria-hidden="true"></iframe>
+<script>
+(function(){
+  'use strict';
+  var STR = {
+    en:{
+      brand:'Horus Hands', brandSub:'A Project of H2C', eyebrow:'The first country',
+      q:'Which country should Horus Hands cover first?',
+      lede:'Write the country. It goes on the wheel, and the wheel decides.',
+      placeholder:'Country', cta:'Put it on the wheel',
+      fine:'No account needed. One country per visitor.',
+      thanks:'Thank you. {c} is on the wheel.',
+      comment:'Now comment {c} under the post so it counts. The country with the most comments becomes our first country archive.',
+      copy:'Copy the country name', copied:'Copied', again:'Add another country',
+      empty:'Write the name of a country first.',
+      foot:'Horus Hands · A Project of H2C', lang:'العربية', langCode:'en'
+    },
+    ar:{
+      brand:'حورس هاندز', brandSub:'مشروع تابع لـ H2C', eyebrow:'أول دولة',
+      q:'أي دولة تريد أن يتناولها حورس هاندز أولاً؟',
+      lede:'اكتب اسم الدولة. ستدخل العجلة، والعجلة هي التي تختار.',
+      placeholder:'اسم الدولة', cta:'ضعها على العجلة',
+      fine:'لا حاجة إلى حساب. دولة واحدة لكل زائر.',
+      thanks:'شكراً. {c} أصبحت على العجلة.',
+      comment:'اكتب {c} في كومنت تحت البوست حتى تُحتسب. الدولة التي تحصل على أكبر عدد من الكومنتات تصبح أول أرشيف دولة لدينا.',
+      copy:'انسخ اسم الدولة', copied:'تم النسخ', again:'أضف دولة أخرى',
+      empty:'اكتب اسم دولة أولاً.',
+      foot:'حورس هاندز · مشروع تابع لـ H2C', lang:'English', langCode:'ar'
+    }
+  };
+  var KEY = 'hh_first_country_v1';
+  var LANG_KEY = 'hh_first_country_lang';
+  var ENDPOINT = 'https://formsubmit.co/ajax/horushands2025@gmail.com';
+  var lang = 'en';
+  var entries = [];
+  var rotation = 0;
+  var spinning = false;
+  var lastCountry = '';
+  var winnerIndex = -1;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var canvas = $('wheel');
+  var ctx = canvas.getContext('2d');
+
+  function t(key){ return (STR[lang][key] || ''); }
+  function fill(key, country){ return t(key).replace('{c}', country); }
+
+  function clean(s){
+    s = String(s || '').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/[<>]/g,'');
+    s = s.replace(/\s+/g,' ').trim();
+    return s.slice(0,48);
+  }
+
+  function load(){
+    try{
+      var raw = localStorage.getItem(KEY);
+      var arr = raw ? JSON.parse(raw) : [];
+      if(Array.isArray(arr)) entries = arr.map(clean).filter(Boolean).slice(-12);
+    }catch(e){ entries = []; }
+  }
+  function save(){
+    try{ localStorage.setItem(KEY, JSON.stringify(entries)); }catch(e){}
+  }
+
+  function applyLang(){
+    var s = STR[lang];
+    document.documentElement.lang = s.langCode;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    $('brandName').textContent = s.brand;
+    $('brandSub').textContent = s.brandSub;
+    $('eyebrow').textContent = s.eyebrow;
+    $('q').textContent = s.q;
+    $('lede').textContent = s.lede;
+    $('country').placeholder = s.placeholder;
+    $('submitBtn').textContent = s.cta;
+    $('fine').textContent = s.fine;
+    $('copyBtn').textContent = s.copy;
+    $('againBtn').textContent = s.again;
+    $('foot').textContent = s.foot;
+    $('langBtn').textContent = s.lang;
+    if(lastCountry){ renderCard(lastCountry); }
+    draw(rotation);
+  }
+
+  function setLang(l){
+    lang = (l === 'ar') ? 'ar' : 'en';
+    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+    applyLang();
+  }
+
+  function fit(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var size = canvas.clientWidth || 320;
+    canvas.width = Math.round(size * dpr);
+    canvas.height = Math.round(size * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return size;
+  }
+
+  function label(text){
+    return text.length > 17 ? text.slice(0,16).trim() + '…' : text;
+  }
+
+  function draw(rot){
+    var size = fit();
+    var r = size/2 - 7;
+    var cx = size/2, cy = size/2;
+    ctx.clearRect(0,0,size,size);
+    var n = entries.length;
+    ctx.save();
+    ctx.translate(cx,cy);
+    ctx.rotate(rot);
+    if(n === 0){
+      ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.strokeStyle = 'rgba(212,175,55,.28)'; ctx.lineWidth = 1; ctx.stroke();
+    } else {
+      var slice = Math.PI*2/n;
+      for(var i=0;i<n;i++){
+        ctx.beginPath();
+        ctx.moveTo(0,0);
+        ctx.arc(0,0,r, i*slice, (i+1)*slice);
+        ctx.closePath();
+        if(n > 1 && i === winnerIndex){ ctx.fillStyle = '#C9A44C'; }
+        else { ctx.fillStyle = (i % 2) ? '#2A3423' : '#232B1C'; }
+        ctx.fill();
+        if(n > 1){ ctx.strokeStyle = 'rgba(212,175,55,.30)'; ctx.lineWidth = 1; ctx.stroke(); }
+      }
+      if(n === 1){
+        ctx.beginPath(); ctx.arc(0,0,r*0.84,0,Math.PI*2);
+        ctx.strokeStyle = 'rgba(212,175,55,.16)'; ctx.lineWidth = 1; ctx.stroke();
+        for(var tk=0; tk<24; tk++){
+          var a0 = tk*(Math.PI*2/24);
+          ctx.beginPath();
+          ctx.moveTo(Math.cos(a0)*r*0.88, Math.sin(a0)*r*0.88);
+          ctx.lineTo(Math.cos(a0)*r*0.94, Math.sin(a0)*r*0.94);
+          ctx.strokeStyle = 'rgba(212,175,55,.22)'; ctx.lineWidth = 1; ctx.stroke();
+        }
+      } else if(n <= 12){
+        var fs = Math.max(12, Math.min(17, size*0.052));
+        for(var j=0;j<n;j++){
+          var mid = j*slice + slice/2;
+          var eff = mid + rot;
+          eff = ((eff % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+          var flip = (eff > Math.PI/2 && eff < Math.PI*1.5);
+          ctx.save();
+          ctx.rotate(mid);
+          ctx.font = '500 ' + fs + "px 'EB Garamond', Georgia, serif";
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = (j === winnerIndex && n > 1) ? '#1E2412' : '#EFE6D2';
+          if(flip){
+            ctx.rotate(Math.PI); ctx.textAlign = 'left';
+            ctx.fillText(label(entries[j]), -(r-16), 0);
+          } else {
+            ctx.textAlign = 'right';
+            ctx.fillText(label(entries[j]), r-16, 0);
+          }
+          ctx.restore();
+        }
+      }
+    }
+    ctx.restore();
+    if(n === 1){
+      ctx.fillStyle = '#EFE6D2';
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.font = '500 ' + Math.round(size*0.062) + "px 'EB Garamond', Georgia, serif";
+      ctx.fillText(label(entries[0]), cx, cy - r*0.56);
+    }
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.34,0,Math.PI*2);
+    ctx.fillStyle = '#1B2117'; ctx.fill();
+    ctx.strokeStyle = 'rgba(212,175,55,.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#D4AF37';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '600 ' + Math.round(size*0.052) + "px 'EB Garamond', Georgia, serif";
+    ctx.fillText('H2C', cx, cy);
+  }
+
+  function spinTo(index, done){
+    if(spinning || !entries.length) return;
+    spinning = true;
+    var n = entries.length, slice = Math.PI*2/n;
+    var base = -Math.PI/2 - (index*slice + slice/2);
+    var k = Math.ceil((rotation - base)/(Math.PI*2));
+    var turns = 3 + Math.floor(Math.random()*3);
+    var target = base - k*Math.PI*2 - turns*Math.PI*2;
+    var from = rotation;
+    var dur = 3600;
+    var t0 = null;
+    function frame(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0)/dur);
+      var e = 1 - Math.pow(1-p, 5);
+      rotation = from + (target - from)*e;
+      draw(rotation);
+      if(p < 1){ requestAnimationFrame(frame); }
+      else { rotation = target; draw(rotation); spinning = false; if(done) done(); }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function renderCard(country){
+    $('thanks').textContent = fill('thanks', country);
+    var p = document.createElement('p');
+    var parts = fill('comment', country).split(country);
+    p.className = 'comment';
+    p.textContent = '';
+    for(var i=0;i<parts.length;i++){
+      p.appendChild(document.createTextNode(parts[i]));
+      if(i < parts.length - 1){
+        var b = document.createElement('span');
+        b.className = 'country';
+        b.textContent = country;
+        p.appendChild(b);
+      }
+    }
+    var old = $('comment');
+    old.replaceWith(p);
+    p.id = 'comment';
+  }
+
+  function send(country){
+    try{
+      $('relayCountry').value = country;
+      $('relayLang').value = lang;
+      $('relayTime').value = new Date().toISOString();
+      $('relayHoney').value = $('honey').value || '';
+      $('relay').submit();
+    }catch(e){}
+  }
+
+  function submit(){
+    var value = clean($('country').value);
+    if(!value){
+      $('country').focus();
+      $('fine').textContent = t('empty');
+      return;
+    }
+    $('fine').textContent = t('fine');
+    if(entries.indexOf(value) === -1){
+      entries.push(value);
+      if(entries.length > 12) entries = entries.slice(-12);
+      save();
+    }
+    lastCountry = value;
+    $('ask').hidden = true;
+    $('stage').hidden = false;
+    $('card').hidden = true;
+    rotation = 0;
+    draw(rotation);
+    send(value);
+    var idx = entries.lastIndexOf(value);
+    winnerIndex = (idx < 0) ? 0 : idx;
+    requestAnimationFrame(function(){
+      spinTo(idx < 0 ? 0 : idx, function(){
+        renderCard(value);
+        $('card').hidden = false;
+      });
+    });
+  }
+
+  function copyCountry(){
+    var text = lastCountry;
+    if(!text) return;
+    var done = function(){
+      $('copyBtn').textContent = t('copied');
+      setTimeout(function(){ $('copyBtn').textContent = t('copy'); }, 1800);
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly','');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      try{ document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  }
+
+  $('form').addEventListener('submit', function(e){ e.preventDefault(); submit(); });
+  $('copyBtn').addEventListener('click', copyCountry);
+  $('againBtn').addEventListener('click', function(){
+    $('stage').hidden = true;
+    $('ask').hidden = false;
+    $('country').value = '';
+    $('country').focus();
+  });
+  $('langBtn').addEventListener('click', function(){ setLang(lang === 'en' ? 'ar' : 'en'); });
+  window.addEventListener('resize', function(){ draw(rotation); });
+
+  load();
+  try{ var saved = localStorage.getItem(LANG_KEY); }catch(e){}
+  if(saved){ lang = (saved === 'ar') ? 'ar' : 'en'; }
+  else if((navigator.language || '').toLowerCase().indexOf('ar') === 0){ lang = 'ar'; }
+  applyLang();
+  draw(0);
+})();
+</script>
+</body>
+</html>

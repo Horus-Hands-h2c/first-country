@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Horus Hands | The wheel</title>
+<meta name="theme-color" content="#1B2117">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B2117'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='26' fill='%23D4AF37' text-anchor='middle'%3EH2C%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=EB+Garamond:wght@400;500;600&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#1B2117; --olive:#232B1C; --olive-2:#2A3423; --olive-3:#2E3A26;
+  --gold:#D4AF37; --cream:#EFE6D2; --dim:rgba(239,230,210,.68);
+}
+*{box-sizing:border-box}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{
+  min-height:100svh;
+  background:
+    radial-gradient(120% 70% at 50% -12%, rgba(212,175,55,.10), transparent 62%),
+    radial-gradient(90% 60% at 50% 112%, rgba(46,58,38,.85), transparent 70%),
+    var(--bg);
+  color:var(--cream); font-family:'EB Garamond',Georgia,'Times New Roman',serif;
+  font-size:18px; line-height:1.55;
+  display:flex; flex-direction:column; align-items:center;
+  padding:22px 20px 30px; -webkit-text-size-adjust:100%;
+}
+html[dir=rtl] body{font-family:'Amiri','EB Garamond',serif}
+.frame{position:fixed;inset:10px;border:1px solid rgba(212,175,55,.20);pointer-events:none;border-radius:2px}
+header{width:100%;max-width:620px;display:flex;justify-content:space-between;align-items:flex-start;gap:14px}
+.brand .name{display:block;font-size:12.5px;letter-spacing:.30em;color:var(--gold);text-transform:uppercase}
+.brand .sub{display:block;margin-top:7px;font-size:9.5px;letter-spacing:.20em;color:var(--dim);text-transform:uppercase}
+html[dir=rtl] .brand .name{letter-spacing:.06em;font-size:16px;text-transform:none}
+html[dir=rtl] .brand .sub{letter-spacing:0;font-size:11px;text-transform:none}
+.lang{background:transparent;border:1px solid rgba(212,175,55,.35);color:var(--cream);font-family:inherit;
+  font-size:13px;padding:6px 12px;border-radius:2px;cursor:pointer;min-height:34px}
+.lang:hover{border-color:var(--gold);color:#fff}
+main{width:100%;max-width:620px;flex:1;display:flex;flex-direction:column;justify-content:center;padding:16px 0 10px}
+.eyebrow{margin:0 0 14px;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold)}
+html[dir=rtl] .eyebrow{letter-spacing:0;font-size:13px;text-transform:none}
+h1{margin:0 0 14px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;
+  font-size:clamp(30px,8vw,44px);line-height:1.1;color:#F6EFDF}
+html[dir=rtl] h1{font-family:'Amiri',serif;line-height:1.32}
+.lede{margin:0 0 22px;color:var(--dim);font-size:17px;max-width:32em}
+textarea{
+  width:100%;min-height:190px;background:rgba(0,0,0,.18);border:1px solid rgba(212,175,55,.32);
+  border-radius:2px;color:var(--cream);font-family:'EB Garamond',Georgia,serif;font-size:17px;
+  line-height:1.5;padding:14px 15px;resize:vertical;
+}
+textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 1px rgba(212,175,55,.5)}
+button{font-family:inherit;cursor:pointer}
+.primary{width:100%;min-height:54px;border:none;border-radius:2px;margin-top:14px;
+  background:linear-gradient(180deg,#D9B44A,#BC9633);color:#1E2412;font-weight:600;
+  font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:15px 18px}
+html[dir=rtl] .primary{letter-spacing:0;font-size:15px;text-transform:none}
+.primary:disabled{opacity:.55;cursor:default}
+.primary:hover:not(:disabled){filter:brightness(1.06)}
+#stage{width:100%;text-align:center}
+.wheel-wrap{position:relative;width:min(72vw,330px);margin:6px auto 4px}
+.wheel-wrap canvas{display:block;width:100%;height:auto;aspect-ratio:1/1}
+.pointer{position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:0;height:0;
+  border-left:10px solid transparent;border-right:10px solid transparent;border-top:19px solid var(--gold);
+  filter:drop-shadow(0 3px 5px rgba(0,0,0,.55));z-index:2}
+.legend{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:10px 0 12px}
+.chip{font-size:11.5px;letter-spacing:.03em;color:rgba(239,230,210,.76);
+  border:1px solid rgba(212,175,55,.20);border-radius:999px;padding:3px 9px;background:rgba(46,58,38,.32)}
+.chip b{color:var(--gold);font-weight:600}
+.count-line{margin:0 0 4px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:rgba(239,230,210,.5)}
+html[dir=rtl] .count-line{letter-spacing:0;text-transform:none;font-size:13px}
+.result{margin:14px 0 0;padding:18px 16px;border:1px solid rgba(212,175,55,.34);
+  background:rgba(46,58,38,.4);border-radius:3px;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.result .r-eyebrow{margin:0 0 8px;font-size:10.5px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+html[dir=rtl] .result .r-eyebrow{letter-spacing:0;font-size:13px;text-transform:none}
+.result .r-name{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;
+  font-size:clamp(34px,10vw,58px);line-height:1.05;color:#F8F1E0;word-break:break-word}
+html[dir=rtl] .result .r-name{font-family:'Amiri',serif;line-height:1.3}
+.result .r-sub{margin:10px 0 0;font-size:14px;color:rgba(239,230,210,.55)}
+.row{display:flex;gap:10px;margin-top:6px}
+.row button{flex:1;min-height:44px;border-radius:2px;font-size:12.5px;letter-spacing:.14em;
+  text-transform:uppercase;padding:12px 14px;background:transparent;border:1px solid rgba(212,175,55,.42);color:var(--cream)}
+html[dir=rtl] .row button{letter-spacing:0;font-size:14px;text-transform:none}
+.row button:hover:not(:disabled){border-color:var(--gold);color:#fff}
+.row button:disabled{opacity:.45;cursor:default}
+.row button.ghost{border-color:rgba(239,230,210,.18);color:rgba(239,230,210,.62)}
+footer{width:100%;max-width:620px;text-align:center;padding-top:18px;font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:rgba(239,230,210,.3)}
+html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
+@media (prefers-reduced-motion: reduce){.result{animation:none}}
+</style>
+</head>
+<body>
+<div class="frame" aria-hidden="true"></div>
+<header>
+  <div class="brand"><span class="name" id="brandName">Horus Hands</span><span class="sub" id="brandSub">A Project of H2C</span></div>
+  <button class="lang" id="langBtn" type="button" aria-label="Switch language">العربية</button>
+</header>
+<main>
+  <section id="setup">
+    <p class="eyebrow" id="eyebrow">The wheel</p>
+    <h1 id="q">The wheel decides</h1>
+    <p class="lede" id="lede">Paste the countries, one per line. A country named twice gets two slices.</p>
+    <label for="list" class="sr-only">Countries</label>
+    <textarea id="list" spellcheck="false" placeholder="Egypt&#10;Peru&#10;Japan"></textarea>
+    <button class="primary" id="buildBtn" type="button">Build the wheel</button>
+  </section>
+  <section id="stage" hidden>
+    <p class="count-line" id="countLine"></p>
+    <div class="wheel-wrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <canvas id="wheel" width="860" height="860" role="img" aria-label="Wheel"></canvas>
+    </div>
+    <div class="legend" id="legend"></div>
+    <div class="row">
+      <button id="spinBtn" type="button">Spin</button>
+      <button id="editBtn" type="button" class="ghost">Edit the list</button>
+    </div>
+    <div class="result" id="result" hidden aria-live="polite">
+      <p class="r-eyebrow" id="rEyebrow">The first country</p>
+      <p class="r-name" id="rName"></p>
+      <p class="r-sub" id="rSub"></p>
+    </div>
+  </section>
+</main>
+<footer><span id="foot">Horus Hands · A Project of H2C</span></footer>
+<script>
+(function(){
+  'use strict';
+  var STR = {
+    en:{
+      brand:'Horus Hands', brandSub:'A Project of H2C', eyebrow:'The wheel', q:'The wheel decides',
+      lede:'Paste the countries, one per line. A country named twice gets two slices.',
+      build:'Build the wheel', spin:'Spin', spinning:'Spinning', again:'Spin again',
+      edit:'Edit the list', rEyebrow:'The first country',
+      counts:'{n} entries · {u} countries', one:'1 entry · 1 country',
+      sub:'{n} of {t} entries', subOne:'1 entry',
+      need:'Paste at least one country first.', foot:'Horus Hands · A Project of H2C',
+      lang:'العربية', langCode:'en'
+    },
+    ar:{
+      brand:'حورس هاندز', brandSub:'مشروع تابع لـ H2C', eyebrow:'العجلة', q:'العجلة تختار',
+      lede:'الصق أسماء الدول، كل دولة في سطر. الدولة المكررة تأخذ شريحتين.',
+      build:'ابنِ العجلة', spin:'أدر العجلة', spinning:'تدور', again:'أدر مرة أخرى',
+      edit:'تعديل القائمة', rEyebrow:'أول دولة',
+      counts:'{n} مشاركة · {u} دولة', one:'مشاركة واحدة · دولة واحدة',
+      sub:'{n} من {t} مشاركة', subOne:'مشاركة واحدة',
+      need:'الصق دولة واحدة على الأقل أولاً.', foot:'حورس هاندز · مشروع تابع لـ H2C',
+      lang:'English', langCode:'ar'
+    }
+  };
+  var lang = 'en';
+  var LANG_KEY = 'hh_spin_lang';
+  var entries = [];     // one item per submission, grouped by country
+  var unique = [];      // [{name,count,start,indexes}]
+  var rotation = 0, spinning = false, winner = -1;
+
+  var $ = function(id){ return document.getElementById(id); };
+  var canvas = $('wheel');
+  var ctx = canvas.getContext('2d');
+
+  function t(k){ return STR[lang][k] || ''; }
+  function fmt(k, vals){
+    var s = t(k);
+    for(var key in vals){ s = s.replace('{'+key+'}', vals[key]); }
+    return s;
+  }
+
+  function applyLang(){
+    var s = STR[lang];
+    document.documentElement.lang = s.langCode;
+    document.documentElement.dir = (lang === 'ar') ? 'rtl' : 'ltr';
+    $('brandName').textContent = s.brand;
+    $('brandSub').textContent = s.brandSub;
+    $('eyebrow').textContent = s.eyebrow;
+    $('q').textContent = s.q;
+    $('lede').textContent = s.lede;
+    $('buildBtn').textContent = s.build;
+    $('spinBtn').textContent = s.spin;
+    $('editBtn').textContent = s.edit;
+    $('rEyebrow').textContent = s.rEyebrow;
+    $('foot').textContent = s.foot;
+    $('langBtn').textContent = s.lang;
+    if(unique.length) renderLegend();
+    draw(rotation);
+  }
+
+  function clean(s){
+    s = String(s || '').replace(/[\u0000-\u001F\u007F]/g,' ').replace(/[<>]/g,'');
+    s = s.replace(/^\s*(?:[-*•]|\d+[.)])\s*/, '');
+    return s.replace(/\s+/g,' ').trim().slice(0,48);
+  }
+
+  function parse(text){
+    var raw = String(text || '').split(/[\n,;]+/);
+    var seen = {};
+    var list = [];
+    var total = 0;
+    for(var i=0;i<raw.length;i++){
+      var name = clean(raw[i]);
+      if(!name) continue;
+      total++;
+      if(total > 400) break;
+      var key = name.toLowerCase();
+      if(!seen[key]){
+        seen[key] = { name:name, count:0 };
+        list.push(seen[key]);
+      }
+      seen[key].count++;
+    }
+    return list;
+  }
+
+  function build(){
+    var list = parse($('list').value);
+    if(!list.length){ $('lede').textContent = t('need'); return; }
+    unique = list;
+    entries = [];
+    for(var i=0;i<unique.length;i++){
+      unique[i].start = entries.length;
+      for(var c=0;c<unique[i].count;c++) entries.push(unique[i].name);
+    }
+    $('setup').hidden = true;
+    $('stage').hidden = false;
+    $('result').hidden = true;
+    winner = -1;
+    rotation = 0;
+    renderLegend();
+    draw(0);
+    if(window.innerWidth < 700) window.scrollTo({ top:0, behavior:'auto' });
+  }
+
+  function renderLegend(){
+    var box = $('legend');
+    box.textContent = '';
+    var n = entries.length, u = unique.length;
+    $('countLine').textContent = (n === 1) ? t('one') : fmt('counts', { n:n, u:u });
+    for(var i=0;i<unique.length;i++){
+      var chip = document.createElement('span');
+      chip.className = 'chip';
+      chip.textContent = unique[i].name + ' ';
+      if(unique[i].count > 1){
+        var b = document.createElement('b');
+        b.textContent = '×' + unique[i].count;
+        chip.appendChild(b);
+      }
+      box.appendChild(chip);
+    }
+  }
+
+  function fit(){
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var size = canvas.clientWidth || 340;
+    canvas.width = Math.round(size*dpr);
+    canvas.height = Math.round(size*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    return size;
+  }
+
+  function short(text, n){ return text.length > n ? text.slice(0,n).trim() + '…' : text; }
+
+  function draw(rot){
+    var size = fit();
+    var r = size/2 - 8;
+    var cx = size/2, cy = size/2;
+    ctx.clearRect(0,0,size,size);
+    var n = entries.length;
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(rot);
+    if(n === 0){
+      ctx.beginPath(); ctx.arc(0,0,r,0,Math.PI*2);
+      ctx.strokeStyle = 'rgba(212,175,55,.28)'; ctx.lineWidth = 1; ctx.stroke();
+    } else {
+      var slice = Math.PI*2/n;
+      for(var i=0;i<n;i++){
+        ctx.beginPath(); ctx.moveTo(0,0);
+        ctx.arc(0,0,r, i*slice, (i+1)*slice);
+        ctx.closePath();
+        var u = uniqueOf(i);
+        if(i === winner){ ctx.fillStyle = '#C9A44C'; }
+        else { ctx.fillStyle = (u % 2) ? '#2A3423' : '#232B1C'; }
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(212,175,55,.30)'; ctx.lineWidth = 1; ctx.stroke();
+      }
+      var showLabels = unique.length <= 24 && n <= 60;
+      if(showLabels){
+        var fs = Math.max(9, Math.min(17, size*0.042));
+        for(var k=0;k<unique.length;k++){
+          var startIdx = unique[k].start, cnt = unique[k].count;
+          var mid = (startIdx + cnt/2)*slice;
+          var eff = mid + rot;
+          eff = ((eff % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
+          var flip = (eff > Math.PI/2 && eff < Math.PI*1.5);
+          ctx.save(); ctx.rotate(mid);
+          var isWin = (winner >= unique[k].start && winner < unique[k].start + unique[k].count);
+          var txt = short(unique[k].name, 18);
+          ctx.font = '500 ' + fs + "px 'EB Garamond', Georgia, serif";
+          ctx.textBaseline = 'middle';
+          ctx.fillStyle = isWin ? '#1E2412' : '#EFE6D2';
+          if(flip){ ctx.rotate(Math.PI); ctx.textAlign = 'left'; ctx.fillText(txt, -(r-14), 0); }
+          else { ctx.textAlign = 'right'; ctx.fillText(txt, r-14, 0); }
+          ctx.restore();
+        }
+      }
+    }
+    ctx.restore();
+    ctx.beginPath(); ctx.arc(cx,cy,r*0.30,0,Math.PI*2);
+    ctx.fillStyle = '#1B2117'; ctx.fill();
+    ctx.strokeStyle = 'rgba(212,175,55,.5)'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#D4AF37';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.font = '600 ' + Math.round(size*0.05) + "px 'EB Garamond', Georgia, serif";
+    ctx.fillText('H2C', cx, cy);
+  }
+
+  function uniqueOf(index){
+    for(var i=0;i<unique.length;i++){
+      if(index >= unique[i].start && index < unique[i].start + unique[i].count) return i;
+    }
+    return 0;
+  }
+
+  function spin(){
+    if(spinning || !entries.length) return;
+    spinning = true;
+    $('spinBtn').disabled = true;
+    $('result').hidden = true;
+    var pick = Math.floor(Math.random()*entries.length);
+    winner = pick;
+    var n = entries.length, slice = Math.PI*2/n;
+    var base = -Math.PI/2 - (pick*slice + slice/2);
+    var k = Math.ceil((rotation - base)/(Math.PI*2));
+    var turns = 4 + Math.floor(Math.random()*3);
+    var target = base - k*Math.PI*2 - turns*Math.PI*2;
+    var from = rotation, dur = 4200, t0 = null;
+    function frame(ts){
+      if(t0 === null) t0 = ts;
+      var p = Math.min(1, (ts - t0)/dur);
+      var e = 1 - Math.pow(1-p, 5);
+      rotation = from + (target - from)*e;
+      draw(rotation);
+      if(p < 1){ requestAnimationFrame(frame); }
+      else {
+        rotation = target; draw(rotation);
+        spinning = false; $('spinBtn').disabled = false;
+        showResult(pick);
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+
+  function showResult(pick){
+    var name = entries[pick];
+    var u = unique[uniqueOf(pick)];
+    $('rName').textContent = name;
+    $('rSub').textContent = (entries.length === 1) ? t('subOne') : fmt('sub', { n:u.count, t:entries.length });
+    $('result').hidden = false;
+    $('spinBtn').textContent = t('again');
+    $('result').scrollIntoView({ block:'nearest', behavior:'smooth' });
+  }
+
+  $('buildBtn').addEventListener('click', build);
+  $('spinBtn').addEventListener('click', spin);
+  $('editBtn').addEventListener('click', function(){
+    $('stage').hidden = true; $('setup').hidden = false; $('list').focus();
+  });
+  $('langBtn').addEventListener('click', function(){
+    lang = (lang === 'en') ? 'ar' : 'en';
+    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
+    applyLang();
+  });
+  window.addEventListener('resize', function(){ draw(rotation); });
+
+  try{ var saved = localStorage.getItem(LANG_KEY); if(saved) lang = (saved === 'ar') ? 'ar' : 'en'; }catch(e){}
+  applyLang();
+  draw(0);
+})();
+</script>
+</body>
+</html>
