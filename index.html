@@ -164,7 +164,7 @@ html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
       placeholder:'Country', cta:'Put it on the wheel',
       fine:'No account needed. One country per visitor.',
       thanks:'Thank you. {c} is on the wheel.',
-      comment:'Now comment {c} under the post so it counts. The country with the most comments becomes our first country archive.',
+      comment:'Now comment {c} under the post so it counts. On 31 December the wheel decides which country we begin with.',
       copy:'Copy the country name', copied:'Copied', again:'Add another country',
       empty:'Write the name of a country first.',
       foot:'Horus Hands · A Project of H2C', lang:'العربية', langCode:'en'
@@ -176,7 +176,7 @@ html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
       placeholder:'اسم الدولة', cta:'ضعها على العجلة',
       fine:'لا حاجة إلى حساب. دولة واحدة لكل زائر.',
       thanks:'شكراً. {c} أصبحت على العجلة.',
-      comment:'اكتب {c} في كومنت تحت البوست حتى تُحتسب. الدولة التي تحصل على أكبر عدد من الكومنتات تصبح أول أرشيف دولة لدينا.',
+      comment:'اكتب {c} في كومنت تحت البوست حتى تُحتسب. ويوم 31 ديسمبر العجلة تختار الدولة التي نبدأ بها.',
       copy:'انسخ اسم الدولة', copied:'تم النسخ', again:'أضف دولة أخرى',
       empty:'اكتب اسم دولة أولاً.',
       foot:'حورس هاندز · مشروع تابع لـ H2C', lang:'English', langCode:'ar'
@@ -296,17 +296,27 @@ html[dir=rtl] footer{letter-spacing:0;font-size:12px;text-transform:none}
           var eff = mid + rot;
           eff = ((eff % (Math.PI*2)) + Math.PI*2) % (Math.PI*2);
           var flip = (eff > Math.PI/2 && eff < Math.PI*1.5);
+          var txt = label(entries[j]);
+          var upright = /[\u0600-\u06FF]/.test(txt) || n <= 4;
           ctx.save();
           ctx.rotate(mid);
-          ctx.font = '500 ' + fs + "px 'EB Garamond', Georgia, serif";
-          ctx.textBaseline = 'middle';
           ctx.fillStyle = (j === winnerIndex && n > 1) ? '#1E2412' : '#EFE6D2';
-          if(flip){
-            ctx.rotate(Math.PI); ctx.textAlign = 'left';
-            ctx.fillText(label(entries[j]), -(r-16), 0);
+          if(upright){
+            ctx.translate(r*0.60, 0);
+            ctx.rotate(-rot - mid);
+            ctx.font = '700 ' + fs + "px 'Amiri', 'EB Garamond', serif";
+            ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+            ctx.fillText(txt, 0, 0);
           } else {
-            ctx.textAlign = 'right';
-            ctx.fillText(label(entries[j]), r-16, 0);
+            ctx.font = '500 ' + fs + "px 'EB Garamond', Georgia, serif";
+            ctx.textBaseline = 'middle';
+            if(flip){
+              ctx.rotate(Math.PI); ctx.textAlign = 'left';
+              ctx.fillText(txt, -(r-16), 0);
+            } else {
+              ctx.textAlign = 'right';
+              ctx.fillText(txt, r-16, 0);
+            }
           }
           ctx.restore();
         }
